@@ -1,0 +1,575 @@
+/* =========================
+   RESET
+========================= */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+li,
+a,
+button,
+input {
+    margin: 0;
+    padding: 0;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input {
+    border: none;
+    outline: none;
+    font: inherit;
+    background: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* =========================
+   ROOT VARIABLES
+========================= */
+
+:root {
+
+    --clr-primary: #4361ee;
+    --clr-primary-dark: #2944c6;
+
+    --clr-text: #1f2937;
+    --clr-text-light: #6b7280;
+
+    --clr-bg: #ffffff;
+    --clr-bg-soft: #f8fafc;
+
+    --clr-border: #e5e7eb;
+
+    --shadow:
+        0 20px 50px rgba(0,0,0,.08);
+
+    --radius:
+        1.25rem;
+
+    --container:
+        1200px;
+
+    --transition:
+        300ms ease;
+
+    --spacing:
+        clamp(1rem, 2vw, 2rem);
+
+    --section-space:
+        clamp(5rem, 10vw, 8rem);
+
+    --font:
+        "Inter", sans-serif;
+}
+
+/* =========================
+   GLOBAL
+========================= */
+
+body {
+    font-family: var(--font);
+    color: var(--clr-text);
+    background: var(--clr-bg);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+.container {
+    width: min(
+        calc(100% - 2rem),
+        var(--container)
+    );
+
+    margin-inline: auto;
+}
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+}
+
+.skip-link:focus {
+    left: 1rem;
+    top: 1rem;
+    z-index: 999;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    /* position: sticky; */
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+    background: rgba(255,255,255,.9);
+    border-bottom: 1px solid var(--clr-border);
+}
+
+.navbar {
+    min-height: 80px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links.show {
+    display: flex;
+}
+
+.nav-links a {
+    transition: var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--clr-primary);
+}
+
+.hamburger {
+    display: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    background: var(--clr-bg-soft);
+    color: var(--clr-text);
+    border: 1px solid var(--clr-border);
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.hamburger:hover {
+    background: var(--clr-bg);
+}
+
+.hamburger span,
+.hamburger span::before,
+.hamburger span::after {
+    content: "";
+    display: block;
+    width: 1.5rem;
+    height: 2px;
+    background: currentColor;
+    border-radius: 999px;
+    transition: var(--transition);
+}
+
+.hamburger span::before {
+    transform: translateY(-6px);
+}
+
+.hamburger span::after {
+    transform: translateY(4px);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: .9rem 1.5rem;
+
+    border-radius: 999px;
+
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background: var(--clr-primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--clr-primary-dark);
+    transform: translateY(-3px);
+}
+
+.btn-secondary {
+    border: 1px solid var(--clr-border);
+}
+
+.btn-secondary:hover {
+    background: var(--clr-bg-soft);
+}
+
+.btn-nav {
+    background: var(--clr-primary);
+    color: #fff;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    padding-block:
+        calc(var(--section-space) + 2rem);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.eyebrow {
+    color: var(--clr-primary);
+    font-weight: 600;
+}
+
+.hero h1 {
+    font-size:
+        clamp(2.5rem, 5vw, 5rem);
+
+    line-height: 1.1;
+
+    margin-block:
+        1rem 1.5rem;
+}
+
+.hero p {
+    max-width: 60ch;
+    color: var(--clr-text-light);
+}
+
+.hero-actions {
+    margin-top: 2rem;
+
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.hero-card {
+    animation:
+        float 5s ease-in-out infinite;
+}
+
+.card {
+    background: white;
+
+    border-radius: var(--radius);
+
+    padding: 2rem;
+
+    box-shadow: var(--shadow);
+}
+
+.metric + .metric {
+    margin-top: 1.5rem;
+}
+
+.metric strong {
+    display: block;
+    font-size: 2rem;
+    color: var(--clr-primary);
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+.section {
+    padding-block:
+        var(--section-space);
+}
+
+.section-alt {
+    background: var(--clr-bg-soft);
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.section-tag {
+    color: var(--clr-primary);
+    font-weight: 700;
+}
+
+.section-heading h2 {
+    font-size:
+        clamp(2rem, 4vw, 3rem);
+}
+
+/* =========================
+   GRIDS
+========================= */
+
+.services-grid,
+.benefits-grid,
+.testimonial-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 2rem;
+}
+
+.service-card,
+.benefit,
+.testimonial {
+
+    background: white;
+
+    padding: 2rem;
+
+    border-radius: var(--radius);
+
+    transition: var(--transition);
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.05);
+}
+
+.service-card:hover,
+.benefit:hover,
+.testimonial:hover {
+
+    transform:
+        translateY(-10px);
+
+    box-shadow:
+        0 25px 60px rgba(0,0,0,.08);
+}
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact-card {
+    background: var(--clr-bg-soft);
+
+    padding:
+        clamp(2rem, 4vw, 4rem);
+
+    border-radius: var(--radius);
+
+    text-align: center;
+}
+
+.contact-form {
+
+    margin-top: 2rem;
+
+    display: flex;
+    gap: 1rem;
+
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.contact-form input,
+.contact-form textarea {
+
+    width: 100%;
+    min-width: 260px;
+
+    padding: 1rem;
+
+    border-radius: 1rem;
+
+    border: 1px solid var(--clr-border);
+
+    background: white;
+
+    transition: var(--transition);
+}
+
+.contact-form textarea {
+    min-height: 160px;
+    resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+
+    border-color: var(--clr-primary);
+
+    box-shadow:
+        0 0 0 4px rgba(67,97,238,.15);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+    padding: 2rem 0;
+    text-align: center;
+    border-top: 1px solid var(--clr-border);
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 992px) {
+
+    .hero-grid,
+    .services-grid,
+    .benefits-grid,
+    .testimonial-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        text-align: center;
+    }
+
+    .hero p {
+        margin-inline: auto;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-rows: auto auto auto;
+        gap: 1rem;
+        padding: 1rem 0;
+        align-items: center;
+    }
+
+    .logo {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
+    }
+
+    .hamburger {
+        display: inline-flex;
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+    }
+
+    .nav-links {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        display: none;
+        flex-direction: column;
+        text-align: left;
+        gap: 1rem;
+        padding: 1.25rem 1rem;
+        background: white;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links a {
+        width: 100%;
+    }
+
+    .btn-nav {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        justify-self: center;
+        width: min(100%, 240px);
+    }
+
+    .hero {
+        padding-top: 4rem;
+    }
+
+    .hero h1 {
+        font-size: 2.6rem;
+    }
+
+    .contact-form {
+        flex-direction: column;
+    }
+
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form button {
+        width: 100%;
+    }
+
+    .service-card,
+    .benefit,
+    .testimonial {
+        text-align: center;
+    }
+}
